@@ -28,6 +28,7 @@
   gap: 26px;
   padding: 18px 46px 40px;
   align-items: stretch;
+  direction: ltr
 }
 
 .inst-card {
@@ -128,49 +129,6 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 16px;
-}
-
-.inst-toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  color: #6b7280;
-  font-size: 13px;
-  margin: 10px 0 18px;
-}
-
-.inst-toggle input {
-  position: absolute;
-  opacity: 0;
-}
-
-.inst-toggle__ui {
-  width: 44px;
-  height: 24px;
-  border-radius: 999px;
-  background: #e5e7eb;
-  position: relative;
-}
-
-.inst-toggle__ui::after {
-  content: '';
-  position: absolute;
-  width: 18px;
-  height: 18px;
-  background: #ffffff;
-  border-radius: 50%;
-  top: 3px;
-  right: 3px;
-  box-shadow: 0 6px 12px rgba(17, 24, 39, 0.15);
-  transition: transform 160ms ease;
-}
-
-.inst-toggle input:checked + .inst-toggle__ui {
-  background: #2ea9a6;
-}
-
-.inst-toggle input:checked + .inst-toggle__ui::after {
-  transform: translateX(-20px);
 }
 
 .inst-primary {

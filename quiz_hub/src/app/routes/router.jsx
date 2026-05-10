@@ -2,6 +2,7 @@ import { createBrowserRouter } from 'react-router-dom'
 import { AuthLayout } from '../../layouts/AuthLayout'
 import { MainLayout } from '../../layouts/MainLayout'
 import { LoginPage } from '../../features/auth/components/LoginPage'
+import { RegisterPage } from '../../features/auth/components/RegisterPage'
 import { InstitutionRegisterPage } from '../../features/auth/components/institutionRegistration/InstitutionRegisterPage'
 import { PublicRoutes } from '../../modules/public/routes'
 import { StudentRoutes } from '../../modules/student/routes'
@@ -28,7 +29,7 @@ export const router = createBrowserRouter([
     element: <AuthLayout />,
     children: [
       { path: 'login', element: <LoginPage /> },
-      { path: 'register', element: <InstitutionRegisterPage /> },
+      { path: 'register', element: <RegisterPage /> },
       { path: 'register/institution', element: <InstitutionRegisterPage /> },
     ],
   },

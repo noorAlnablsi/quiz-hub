@@ -6,6 +6,21 @@ import panelStep2 from '../../assets/institution-register/panel-step2.png'
 import screenStep3 from '../../assets/institution-register/screen-step3.png'
 import './institutionRegister.css'
 
+const organizationTypeOptions = [
+  { value: 'university', label: 'University' },
+  { value: 'college', label: 'College' },
+  { value: 'school', label: 'School' },
+  { value: 'training_center', label: 'Training Center' },
+  { value: 'academy', label: 'Academy' },
+  { value: 'online_platform', label: 'Online Platform' },
+  { value: 'company', label: 'Company' },
+  { value: 'corporate_training', label: 'Corporate Training' },
+  { value: 'government', label: 'Government' },
+  { value: 'certification_body', label: 'Certification Body' },
+  { value: 'testing_center', label: 'Testing Center' },
+  { value: 'other', label: 'Other' },
+]
+
 const Stepper = ({ step }) => (
   <div className='inst-stepper' aria-label='مؤشر الخطوات'>
     <span className={step >= 1 ? 'active' : ''} />
@@ -94,18 +109,19 @@ export const InstitutionRegisterPage = () => {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
 
-  const [email, setEmail] = useState('dr.smith@university.edu')
-  const [phone, setPhone] = useState('0987654321')
+  // const [email, setEmail] = useState('dr.smith@university.edu')
+  // const [phone, setPhone] = useState('0987654321')
+  const [email, setEmail] = useState('')
+const [phone, setPhone] = useState('')
   const [password, setPassword] = useState('')
   const [confirmPassword, setConfirmPassword] = useState('')
 
-  const [type, setType] = useState('معهد')
+  const [type, setType] = useState('')
   const [name, setName] = useState('')
   const [responsiblePersonName, setResponsiblePersonName] = useState('')
   const [country, setCountry] = useState('')
   const [city, setCity] = useState('')
   const [shortDescription, setShortDescription] = useState('')
-  const [remember, setRemember] = useState(false)
 
   const onNext = (event) => {
     event.preventDefault()
@@ -142,8 +158,9 @@ export const InstitutionRegisterPage = () => {
       })
 
       setStep(3)
-    } catch {
-      setError('تعذر إنشاء الحساب. يرجى المحاولة مرة أخرى.')
+    } catch (err) {
+      const backendMessage = err?.response?.data?.message
+      setError(backendMessage ?? 'تعذر إنشاء الحساب. يرجى المحاولة مرة أخرى.')
     } finally {
       setLoading(false)
     }
@@ -169,27 +186,29 @@ export const InstitutionRegisterPage = () => {
                 <label htmlFor='email'>البريد الإلكتروني</label>
                 <div className='inst-input'>
                   <input
-                    id='email'
-                    type='email'
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    required
-                    dir='ltr'
-                  />
+  id='email'
+  type='email'
+  value={email}
+  onChange={(e) => setEmail(e.target.value)}
+  placeholder='dr.smith@university.edu'
+  required
+  dir='ltr'
+/>
                 </div>
               </div>
 
               <div className='inst-field'>
                 <label htmlFor='phone'>رقم التواصل</label>
                 <div className='inst-input'>
-                  <input
-                    id='phone'
-                    type='tel'
-                    value={phone}
-                    onChange={(e) => setPhone(e.target.value)}
-                    required
-                    dir='ltr'
-                  />
+                <input
+  id='phone'
+  type='tel'
+  value={phone}
+  onChange={(e) => setPhone(e.target.value)}
+  placeholder='0987654321'
+  required
+  dir='ltr'
+/>
                 </div>
               </div>
 
@@ -228,9 +247,14 @@ export const InstitutionRegisterPage = () => {
                 <label htmlFor='type'>نوع المؤسسة</label>
                 <div className='inst-input inst-input--select'>
                   <select id='type' value={type} onChange={(e) => setType(e.target.value)} required>
-                    <option value='معهد'>معهد</option>
-                    <option value='جامعة'>جامعة</option>
-                    <option value='مدرسة'>مدرسة</option>
+                    <option value='' disabled>
+                      اختر نوع المؤسسة
+                    </option>
+                    {organizationTypeOptions.map((option) => (
+                      <option key={option.value} value={option.value}>
+                        {option.label}
+                      </option>
+                    ))}
                   </select>
                 </div>
               </div>
@@ -290,16 +314,6 @@ export const InstitutionRegisterPage = () => {
                   <input id='desc' value={shortDescription} onChange={(e) => setShortDescription(e.target.value)} required />
                 </div>
               </div>
-
-              <label className='inst-toggle'>
-                <input
-                  type='checkbox'
-                  checked={remember}
-                  onChange={(e) => setRemember(e.target.checked)}
-                />
-                <span className='inst-toggle__ui' aria-hidden='true' />
-                خليك فاكرني
-              </label>
 
               {error && (
                 <p className='inst-error' role='alert'>
